@@ -123,7 +123,7 @@ const SEED_CONFIG = {
     pausado: false,
     aviso: "",
     // Endereço do site publicado (usado no texto do Post do dia)
-    linkSite: "https://amornapanela.tfsolutions.com.br",
+    linkSite: "https://fabricior13.github.io/amor-na-panela",
 };
 
 // ─── PEDIDOS DE EXEMPLO (só na demonstração) ─────────────────────────────────
