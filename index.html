@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amor na Panela | Comidinha caseira da Rose</title>
+<meta name="description" content="Cardápio do dia, alaminutas, parmegianas e porções feitas com amor. Entrega no Campo Belo e Girassóis ou retirada. Monte seu pedido e finalize no WhatsApp.">
+<meta name="theme-color" content="#e9751a">
+<!-- Prévia do link no WhatsApp (troque o endereço quando o site estiver publicado) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Amor na Panela 🧡 Comidinha caseira da Rose">
+<meta property="og:description" content="Veja o cardápio do dia, monte seu prato e peça pelo WhatsApp. Entrega no Campo Belo e Girassóis.">
+<meta property="og:image" content="https://amornapanela.tfsolutions.com.br/images/previa-link.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://amornapanela.tfsolutions.com.br/">
+<link rel="icon" href="images/logo.png">
+<link rel="apple-touch-icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="loja.css?v=20261128a">
+</head>
+<body>
+
+<div class="aviso-topo" id="aviso-topo" hidden></div>
+
+<!-- TOPO -->
+<header class="topo">
+    <a class="marca" href="#inicio" aria-label="Amor na Panela — início">
+        <img src="images/logo.png" alt="" width="44" height="44">
+        <span><b>Amor na Panela</b><small id="topo-status">…</small></span>
+    </a>
+    <button class="btn-sacola" id="btn-sacola" type="button" aria-label="Abrir sacolinha">
+        <span class="ico">🛍️</span>
+        <span class="sacola-qtd" id="sacola-qtd">0</span>
+    </button>
+</header>
+
+<main id="inicio">
+    <!-- CAPA -->
+    <section class="capa">
+        <div class="capa-onda" aria-hidden="true"></div>
+        <img class="capa-logo" src="images/logo.png" alt="Amor na Panela — comidinha caseira da Rose" width="150" height="150">
+        <p class="capa-tag">Comidinha caseira da Rose 🧡</p>
+        <h1>Comida quentinha,<br>feita com <span class="script">muito amor</span></h1>
+        <div class="status-loja" id="status-loja"></div>
+        <ol class="passos">
+            <li><span>1</span><b>Escolha</b> o prato</li>
+            <li><span>2</span><b>Monte</b> do seu jeito</li>
+            <li><span>3</span><b>Envie</b> no WhatsApp</li>
+        </ol>
+        <div class="capa-botoes">
+            <a class="btn btn-principal" href="#do-dia">Ver o cardápio do dia</a>
+            <a class="btn btn-claro" href="#cardapio">Cardápio completo</a>
+        </div>
+    </section>
+
+    <!-- CARDÁPIO DO DIA (estilo das postagens) -->
+    <section class="do-dia" id="do-dia" hidden>
+        <div class="dd-cartao">
+            <div class="dd-topo">
+                <span class="dd-coracao">♥</span>
+                <h2>Cardápio do dia!</h2>
+                <span class="dd-coracao">♥</span>
+            </div>
+            <p class="dd-data" id="dd-data"></p>
+            <div class="dd-grade">
+                <div>
+                    <h3 class="dd-faixa">Acompanhamentos</h3>
+                    <ul class="dd-lista" id="dd-acomp"></ul>
+                </div>
+                <div>
+                    <h3 class="dd-faixa">Opções de carne</h3>
+                    <ul class="dd-lista" id="dd-carnes"></ul>
+                </div>
+            </div>
+            <div class="dd-foto"><img id="dd-foto" src="" alt="Prato do dia"></div>
+            <div class="dd-precos" id="dd-precos"></div>
+            <button class="btn btn-principal btn-grande" id="dd-montar" type="button">🍽️ Montar meu prato</button>
+            <p class="dd-nota">Comida caseira, feita com muito amor! ♥</p>
+        </div>
+    </section>
+
+    <!-- CARDÁPIO COMPLETO -->
+    <section class="cardapio" id="cardapio">
+        <div class="cardapio-cabeca">
+            <h2 class="titulo-risco"><span>Cardápio</span></h2>
+            <p>Toque no prato para escolher o tamanho e as opções.</p>
+        </div>
+        <div class="barra-filtros" id="barra-filtros">
+            <label class="busca">
+                <span aria-hidden="true">🔎</span>
+                <input id="busca" type="search" placeholder="Buscar: parmegiana, fritas, peixe…" autocomplete="off">
+            </label>
+            <nav class="chips" id="chips" aria-label="Categorias"></nav>
+        </div>
+        <section class="destaques" id="destaques">
+            <h3 class="sub">⭐ Os mais pedidos</h3>
+            <div class="trilho" id="trilho-destaques"></div>
+        </section>
+        <div id="lista-categorias"></div>
+        <p class="sem-resultado" id="sem-resultado" hidden>Não achamos esse prato. Tente outra palavra 🙂</p>
+    </section>
+
+    <!-- ENTREGA E HORÁRIOS -->
+    <section class="info" id="entrega">
+        <h2 class="titulo-risco"><span>Entrega e horários</span></h2>
+        <div class="info-grade">
+            <div class="info-cartao">
+                <h3>🛵 Entrega</h3>
+                <ul class="lista-bairros" id="lista-bairros"></ul>
+                <p class="info-pequeno" id="info-tempo-entrega"></p>
+                <a class="link-zap" id="link-outro-bairro" target="_blank" rel="noopener">Seu bairro não está aqui? Pergunte pra gente</a>
+            </div>
+            <div class="info-cartao">
+                <h3>⏰ Horários</h3>
+                <ul class="lista-horarios" id="lista-horarios"></ul>
+                <p class="info-pequeno" id="info-tempo-retirada"></p>
+            </div>
+            <div class="info-cartao">
+                <h3>💳 Pagamento</h3>
+                <p>Pix, cartão de crédito ou débito e dinheiro (avise se precisa de troco).</p>
+                <a class="btn btn-zap" id="btn-falar" target="_blank" rel="noopener">💬 Falar com a Rose</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="rodape">
+    <img src="images/logo.png" alt="" width="64" height="64">
+    <p><b>Amor na Panela</b> · Comidinha caseira da Rose</p>
+    <p id="rodape-endereco"></p>
+    <p><a id="link-insta" target="_blank" rel="noopener">📸 @amornapanel4</a></p>
+    <p class="credito"><a id="link-tf" target="_blank" rel="noopener">Site desenvolvido por <b>TF Solutions</b></a></p>
+</footer>
+
+<!-- BARRA FIXA DA SACOLA -->
+<button class="barra-sacola" id="barra-sacola" type="button" hidden>
+    <span id="barra-qtd">1 item</span>
+    <b>Ver sacolinha</b>
+    <span id="barra-total">R$ 0,00</span>
+</button>
+
+<!-- MODAL DO PRATO -->
+<div class="fundo" id="fundo-prato"></div>
+<div class="modal" id="modal-prato" role="dialog" aria-modal="true" aria-labelledby="mp-nome">
+    <button class="fechar" id="mp-fechar" type="button" aria-label="Fechar">✕</button>
+    <div class="mp-foto" id="mp-foto"></div>
+    <div class="mp-corpo">
+        <h2 id="mp-nome"></h2>
+        <p class="mp-desc" id="mp-desc"></p>
+        <div class="grupo" id="mp-grupo-tam">
+            <h3>Escolha o tamanho <span class="obrig">obrigatório</span></h3>
+            <div class="opcoes" id="mp-tamanhos"></div>
+        </div>
+        <div class="grupo" id="mp-grupo-op">
+            <h3><span id="mp-op-titulo"></span> <span class="obrig" id="mp-op-obrig"></span></h3>
+            <div class="opcoes" id="mp-opcoes"></div>
+        </div>
+        <div class="grupo">
+            <h3>Alguma observação?</h3>
+            <textarea id="mp-obs" rows="2" maxlength="140" placeholder="Ex.: sem cebola, carne bem passada…"></textarea>
+        </div>
+        <button class="link-compartilhar" id="mp-compartilhar" type="button">🔗 Mandar este prato para alguém</button>
+    </div>
+    <div class="mp-rodape">
+        <div class="qtd">
+            <button type="button" id="mp-menos" aria-label="Menos">−</button>
+            <span id="mp-qtd">1</span>
+            <button type="button" id="mp-mais" aria-label="Mais">+</button>
+        </div>
+        <button class="btn btn-principal" id="mp-adicionar" type="button">Adicionar <span id="mp-total"></span></button>
+    </div>
+</div>
+
+<!-- SACOLINHA -->
+<div class="fundo" id="fundo-sacola"></div>
+<aside class="sacola" id="sacola" aria-label="Sacolinha">
+    <div class="sacola-cabeca">
+        <button class="voltar" id="sc-voltar" type="button" aria-label="Voltar">‹</button>
+        <h2 id="sc-titulo">Sua sacolinha</h2>
+        <button class="fechar" id="sc-fechar" type="button" aria-label="Fechar">✕</button>
+    </div>
+    <ol class="etapas" id="etapas">
+        <li class="ativa">Itens</li><li>Entrega</li><li>Pagamento</li>
+    </ol>
+
+    <div class="sacola-corpo">
+        <!-- 1. Itens -->
+        <div class="etapa" id="etapa-1">
+            <div id="sc-itens"></div>
+            <button class="link-mais" id="sc-continuar-comprando" type="button">+ Adicionar mais coisas</button>
+        </div>
+
+        <!-- 2. Entrega -->
+        <div class="etapa" id="etapa-2" hidden>
+            <div class="alternar" role="group" aria-label="Como receber">
+                <button type="button" class="alt-btn ativo" data-tipo="entrega">🛵 Entrega</button>
+                <button type="button" class="alt-btn" data-tipo="retirada">🏠 Vou buscar</button>
+            </div>
+            <div id="campos-entrega">
+                <label class="campo">Bairro
+                    <select id="bairro"></select>
+                </label>
+                <label class="campo">Rua e número
+                    <input id="endereco" type="text" placeholder="Ex.: Rua das Flores, 120" autocomplete="street-address">
+                </label>
+                <label class="campo">Complemento / referência <small>(opcional)</small>
+                    <input id="referencia" type="text" placeholder="Ex.: casa dos fundos, portão verde">
+                </label>
+            </div>
+            <div id="campos-retirada" hidden>
+                <p class="caixa-info">📍 Retirada: <b id="ret-endereco"></b></p>
+            </div>
+            <h3 class="sc-sub">Para quando?</h3>
+            <div class="alternar" role="group" aria-label="Para quando">
+                <button type="button" class="quando-btn ativo" data-quando="agora">⚡ O quanto antes</button>
+                <button type="button" class="quando-btn" data-quando="agendar">📅 Agendar</button>
+            </div>
+            <div class="agendar" id="campos-agendar" hidden>
+                <label class="campo">Dia<select id="ag-dia"></select></label>
+                <label class="campo">Horário<select id="ag-hora"></select></label>
+            </div>
+            <p class="previsao" id="previsao"></p>
+        </div>
+
+        <!-- 3. Pagamento -->
+        <div class="etapa" id="etapa-3" hidden>
+            <label class="campo">Seu nome
+                <input id="cli-nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?">
+            </label>
+            <label class="campo">Seu WhatsApp
+                <input id="cli-tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(51) 99999-9999">
+            </label>
+            <h3 class="sc-sub">Forma de pagamento</h3>
+            <div class="pagamentos" id="pagamentos">
+                <label><input type="radio" name="pag" value="Pix"><span>💠 Pix<small>a chave vai no WhatsApp</small></span></label>
+                <label><input type="radio" name="pag" value="Cartão de crédito"><span>💳 Crédito<small>maquininha na entrega</small></span></label>
+                <label><input type="radio" name="pag" value="Cartão de débito"><span>💳 Débito<small>maquininha na entrega</small></span></label>
+                <label><input type="radio" name="pag" value="Dinheiro"><span>💵 Dinheiro<small>avise o troco</small></span></label>
+            </div>
+            <label class="campo" id="campo-troco" hidden>Troco para quanto?
+                <input id="troco" type="text" inputmode="decimal" placeholder="Ex.: 50 (deixe vazio se não precisar)">
+            </label>
+            <div class="resumo" id="resumo"></div>
+        </div>
+    </div>
+
+    <div class="sacola-rodape">
+        <div class="totais">
+            <div><span>Subtotal</span><span id="t-sub">R$ 0,00</span></div>
+            <div id="linha-taxa" hidden><span>Entrega</span><span id="t-taxa"></span></div>
+            <div class="total"><span>Total</span><span id="t-total">R$ 0,00</span></div>
+        </div>
+        <p class="sc-fechado" id="sc-fechado" hidden></p>
+        <button class="btn btn-principal btn-grande" id="sc-avancar" type="button">Continuar</button>
+    </div>
+</aside>
+
+<!-- PEDIDO ENVIADO -->
+<div class="fundo" id="fundo-ok"></div>
+<div class="modal modal-ok" id="modal-ok" role="dialog" aria-modal="true">
+    <div class="ok-icone">🧡</div>
+    <h2>Pedido montado!</h2>
+    <p>Agora é só <b>enviar a mensagem no WhatsApp</b> que abriu. A Rose confirma por lá rapidinho.</p>
+    <p class="ok-codigo">Código do pedido: <b id="ok-codigo"></b></p>
+    <a class="btn btn-zap btn-grande" id="ok-zap" target="_blank" rel="noopener">Abrir o WhatsApp de novo</a>
+    <button class="btn btn-claro" id="ok-fechar" type="button">Voltar ao cardápio</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="dados.js?v=20261128a"></script>
+<script src="loja.js?v=20261128a"></script>
+</body>
+</html>

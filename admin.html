@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Painel da loja · Amor na Panela</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e9751a">
+<meta property="og:title" content="🔒 Painel da loja — Amor na Panela">
+<meta property="og:description" content="Só para a Rose. Não envie este link para as clientes.">
+<meta property="og:image" content="https://amornapanela.tfsolutions.com.br/images/icone-512.png">
+<link rel="manifest" href="manifest-painel.json">
+<link rel="icon" href="images/logo.png">
+<link rel="apple-touch-icon" href="images/icone-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css?v=20261128a">
+</head>
+<body>
+
+<!-- LOGIN -->
+<section class="login" id="tela-login">
+    <form class="login-cartao" id="form-login">
+        <img src="images/logo.png" alt="Amor na Panela" width="120" height="120">
+        <h1>Painel da loja</h1>
+        <p>Entre para ver os pedidos e cuidar do cardápio.</p>
+        <label class="campo">Senha
+            <input id="login-senha" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••">
+        </label>
+        <p class="login-erro" id="login-erro" hidden>Senha incorreta. Tente de novo.</p>
+        <button class="btn btn-principal btn-grande" type="submit">Entrar</button>
+        <p class="login-dica">Demonstração: a senha é <b>1234</b></p>
+        <a class="login-tf" href="https://www.tfsolutions.com.br" target="_blank" rel="noopener">Sistema desenvolvido por <b>TF Solutions</b></a>
+    </form>
+</section>
+
+<!-- PAINEL -->
+<div class="app" id="app" hidden>
+    <header class="topo">
+        <img src="images/logo.png" alt="" width="40" height="40">
+        <div class="topo-txt"><b>Amor na Panela</b><small id="topo-status"></small></div>
+        <button class="btn-pausa" id="btn-pausa" type="button"></button>
+    </header>
+
+    <div class="alerta-pedido" id="alerta-pedido" hidden>
+        🔔 <b>Pedido novo chegou!</b> <button type="button" id="ver-novo">Ver agora</button>
+    </div>
+
+    <nav class="abas" id="abas">
+        <button data-aba="inicio" class="ativa"><span>🏠</span>Início</button>
+        <button data-aba="pedidos"><span>🧾</span>Pedidos<i class="bolinha" id="bolinha-pedidos" hidden></i></button>
+        <button data-aba="dodia"><span>🍲</span>Do dia</button>
+        <button data-aba="cardapio"><span>📖</span>Cardápio</button>
+        <button data-aba="post"><span>📸</span>Post</button>
+        <button data-aba="ajustes"><span>⚙️</span>Ajustes</button>
+    </nav>
+
+    <main class="conteudo">
+        <!-- INÍCIO -->
+        <section class="aba" id="aba-inicio">
+            <h2 class="ola" id="ola"></h2>
+            <div class="kpis" id="kpis"></div>
+            <div class="cartao" id="cartao-afazer"></div>
+            <div class="grade-2">
+                <div class="cartao">
+                    <h3>📈 Vendas dos últimos 7 dias</h3>
+                    <div class="barras" id="graf-semana"></div>
+                </div>
+                <div class="cartao">
+                    <h3>⭐ Pratos mais pedidos (30 dias)</h3>
+                    <ol class="ranking" id="ranking"></ol>
+                </div>
+            </div>
+            <div class="cartao atalho">
+                <div><b>Já publicou o cardápio de hoje?</b><p>Troque o que tem hoje e gere o post pronto para os grupos e o status.</p></div>
+                <button class="btn btn-principal" type="button" data-ir="dodia">Cardápio do dia →</button>
+            </div>
+        </section>
+
+        <!-- PEDIDOS -->
+        <section class="aba" id="aba-pedidos" hidden>
+            <div class="filtros" id="filtro-pedidos">
+                <button class="chip ativo" data-f="abertos">Em andamento</button>
+                <button class="chip" data-f="hoje">Todos de hoje</button>
+                <button class="chip" data-f="todos">Últimos 30 dias</button>
+            </div>
+            <div id="lista-pedidos"></div>
+        </section>
+
+        <!-- CARDÁPIO DO DIA -->
+        <section class="aba" id="aba-dodia" hidden>
+            <div class="cartao">
+                <h3>🍲 Cardápio do dia</h3>
+                <p class="ajuda">Mude aqui o que tem hoje. O site atualiza na hora.</p>
+                <label class="campo">Acompanhamentos de hoje <small>(um por linha)</small>
+                    <textarea id="dd-acomp" rows="6"></textarea>
+                </label>
+                <div class="sugestoes" id="dd-sugestoes"></div>
+                <h4>Opções de carne <small>(desmarque o que não tem hoje)</small></h4>
+                <div id="dd-carnes"></div>
+                <button class="link" type="button" id="dd-add-carne">+ Adicionar outra carne</button>
+                <h4>Preços</h4>
+                <div id="dd-tamanhos"></div>
+                <h4>Foto do dia</h4>
+                <div class="foto-linha">
+                    <img id="dd-foto" src="" alt="">
+                    <label class="btn btn-claro">📷 Trocar foto<input type="file" accept="image/*" id="dd-foto-input" hidden></label>
+                </div>
+                <label class="chave"><input type="checkbox" id="dd-ativo"><span>Mostrar o cardápio do dia no site</span></label>
+            </div>
+            <div class="barra-salvar">
+                <button class="btn btn-principal" type="button" id="dd-salvar">💾 Salvar</button>
+                <button class="btn btn-escuro" type="button" id="dd-gerar">📸 Salvar e gerar o post</button>
+            </div>
+        </section>
+
+        <!-- CARDÁPIO -->
+        <section class="aba" id="aba-cardapio" hidden>
+            <div class="cab-cardapio">
+                <input id="busca-prato" type="search" placeholder="🔎 Buscar prato…">
+                <button class="btn btn-principal" type="button" id="novo-prato">+ Novo prato</button>
+            </div>
+            <p class="ajuda">Toque em <b>Acabou hoje</b> quando terminar um prato: ele continua no site, mas ninguém consegue pedir.</p>
+            <div id="lista-pratos"></div>
+        </section>
+
+        <!-- POST DO DIA -->
+        <section class="aba" id="aba-post" hidden>
+            <div class="cartao">
+                <h3>📸 Post do cardápio do dia</h3>
+                <p class="ajuda">A imagem é montada sozinha com o cardápio de hoje, no estilo das suas postagens. É só baixar ou compartilhar.</p>
+                <div class="filtros" id="formato-post">
+                    <button class="chip ativo" data-formato="feed">Feed (4:5)</button>
+                    <button class="chip" data-formato="status">Status / Stories (9:16)</button>
+                </div>
+                <div class="post-previa"><canvas id="canvas-post" width="1080" height="1350"></canvas></div>
+                <div class="barra-botoes">
+                    <button class="btn btn-zap" type="button" id="post-compartilhar">📤 Compartilhar</button>
+                    <button class="btn btn-principal" type="button" id="post-baixar">⬇️ Baixar imagem</button>
+                </div>
+            </div>
+            <div class="cartao">
+                <h3>💬 Texto para os grupos</h3>
+                <textarea id="post-texto" rows="11"></textarea>
+                <button class="btn btn-claro" type="button" id="post-copiar">📋 Copiar texto</button>
+            </div>
+        </section>
+
+        <!-- AJUSTES -->
+        <section class="aba" id="aba-ajustes" hidden>
+            <div class="cartao">
+                <h3>🏪 Loja</h3>
+                <label class="campo">WhatsApp que recebe os pedidos
+                    <input id="aj-whats" type="tel" inputmode="numeric" placeholder="(51) 98120-8799">
+                </label>
+                <label class="campo">Endereço para retirada
+                    <input id="aj-endereco" type="text">
+                </label>
+                <label class="campo">Instagram (sem @)
+                    <input id="aj-insta" type="text">
+                </label>
+                <label class="campo">Aviso no topo do site <small>(opcional)</small>
+                    <input id="aj-aviso" type="text" maxlength="120" placeholder="Ex.: Hoje tem feijoada! 🖤">
+                </label>
+            </div>
+            <div class="cartao">
+                <h3>🛵 Entrega</h3>
+                <label class="chave"><input type="checkbox" id="aj-entrega"><span>Fazemos entrega</span></label>
+                <label class="chave"><input type="checkbox" id="aj-retirada"><span>Cliente pode retirar</span></label>
+                <h4>Bairros e taxa</h4>
+                <div id="aj-bairros"></div>
+                <button class="link" type="button" id="aj-add-bairro">+ Adicionar bairro</button>
+                <div class="grade-2 pequeno">
+                    <label class="campo">Entrega leva (min)<span class="dupla"><input id="aj-te1" type="number" min="5" max="180"> a <input id="aj-te2" type="number" min="5" max="180"></span></label>
+                    <label class="campo">Retirada leva (min)<span class="dupla"><input id="aj-tr1" type="number" min="5" max="180"> a <input id="aj-tr2" type="number" min="5" max="180"></span></label>
+                </div>
+            </div>
+            <div class="cartao">
+                <h3>⏰ Dias e horários</h3>
+                <div class="dias" id="aj-dias"></div>
+                <div id="aj-turnos"></div>
+                <button class="link" type="button" id="aj-add-turno">+ Adicionar horário</button>
+            </div>
+            <div class="barra-salvar">
+                <button class="btn btn-principal" type="button" id="aj-salvar">💾 Salvar ajustes</button>
+            </div>
+            <div class="cartao discreto">
+                <p><b>Demonstração:</b> tudo fica salvo neste aparelho. Para recomeçar do zero:</p>
+                <button class="btn btn-claro" type="button" id="aj-resetar">↺ Restaurar a demonstração</button>
+                <button class="btn btn-claro" type="button" id="aj-sair">Sair do painel</button>
+            </div>
+        </section>
+    </main>
+    <footer class="rodape-tf"><a href="https://www.tfsolutions.com.br" target="_blank" rel="noopener">Sistema desenvolvido por <b>TF Solutions</b></a></footer>
+</div>
+
+<!-- EDITAR PRATO -->
+<div class="fundo" id="fundo-editar"></div>
+<div class="modal" id="modal-editar" role="dialog" aria-modal="true">
+    <div class="modal-cab"><h3 id="ed-titulo">Editar prato</h3><button class="fechar" type="button" id="ed-fechar">✕</button></div>
+    <div class="modal-corpo">
+        <div class="foto-linha">
+            <div class="ed-previa" id="ed-previa"></div>
+            <div>
+                <label class="btn btn-claro">📷 Escolher foto<input type="file" accept="image/*" id="ed-foto-input" hidden></label>
+                <div class="filtros mini" id="ed-ajuste">
+                    <button class="chip ativo" data-ajuste="cheia" type="button">Preencher</button>
+                    <button class="chip" data-ajuste="inteira" type="button">Foto inteira</button>
+                </div>
+                <button class="link" type="button" id="ed-tirar-foto">Remover foto</button>
+            </div>
+        </div>
+        <label class="campo">Nome do prato<input id="ed-nome" type="text" maxlength="80"></label>
+        <label class="campo">Categoria<select id="ed-cat"></select></label>
+        <label class="campo">Descrição<textarea id="ed-desc" rows="3" maxlength="400"></textarea></label>
+        <h4>Tamanhos e preços</h4>
+        <div id="ed-tamanhos"></div>
+        <button class="link" type="button" id="ed-add-tam">+ Adicionar tamanho</button>
+        <h4>Opções para a cliente escolher <small>(ex.: acompanhamento)</small></h4>
+        <label class="campo">Título<input id="ed-op-titulo" type="text" placeholder="Ex.: Acompanhamento"></label>
+        <label class="chave"><input type="checkbox" id="ed-op-obrig"><span>A cliente precisa escolher</span></label>
+        <div id="ed-opcoes"></div>
+        <button class="link" type="button" id="ed-add-op">+ Adicionar opção</button>
+        <label class="chave"><input type="checkbox" id="ed-destaque"><span>⭐ Mostrar em "Os mais pedidos"</span></label>
+    </div>
+    <div class="modal-rodape">
+        <button class="btn btn-claro" type="button" id="ed-cancelar">Cancelar</button>
+        <button class="btn btn-principal" type="button" id="ed-salvar">Salvar prato</button>
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="dados.js?v=20261128a"></script>
+<script src="admin.js?v=20261128a"></script>
+</body>
+</html>
